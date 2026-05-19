@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wil Built It</title>
+  <style>
+    :root {
+      --yellow: #ffd64d;
+      --green: #63d278;
+      --blue: #252b52;
+      --black: #121212;
+      --paper: #fff2b8;
+      --pink: #ff5aa5;
+      --cyan: #34d6ff;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Arial Black, Impact, Haettenschweiler, sans-serif;
+      background:
+        linear-gradient(45deg, rgba(255,90,165,.22) 25%, transparent 25%) 0 0 / 34px 34px,
+        linear-gradient(-45deg, rgba(52,214,255,.18) 25%, transparent 25%) 0 0 / 34px 34px,
+        var(--yellow);
+      color: var(--black);
+      overflow-x: hidden;
+    }
+
+    body:before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(0deg, rgba(0,0,0,.05), rgba(0,0,0,.05) 1px, transparent 1px, transparent 4px);
+      mix-blend-mode: multiply;
+      z-index: 999;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 22px;
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .logo {
+      width: 150px;
+      height: 150px;
+      object-fit: contain;
+      filter: drop-shadow(8px 8px 0 rgba(0,0,0,.22));
+      transform: rotate(-3deg);
+    }
+
+    .title-block {
+      background: var(--paper);
+      border: 5px solid var(--black);
+      box-shadow: 10px 10px 0 var(--blue);
+      padding: 22px;
+      transform: rotate(1deg);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.7rem, 9vw, 6.8rem);
+      line-height: .82;
+      letter-spacing: -4px;
+      text-transform: uppercase;
+      text-shadow: 4px 4px 0 var(--green), 8px 8px 0 var(--pink);
+    }
+
+    .subtitle {
+      margin-top: 14px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: 900;
+      font-size: 1.05rem;
+      max-width: 780px;
+      line-height: 1.4;
+    }
+
+    nav {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin: 28px 0 34px;
+    }
+
+    nav a {
+      background: var(--green);
+      border: 4px solid var(--black);
+      box-shadow: 6px 6px 0 var(--black);
+      padding: 14px 12px;
+      text-align: center;
+      text-transform: uppercase;
+      transform: rotate(-1deg);
+      transition: .12s ease;
+    }
+
+    nav a:nth-child(even) { background: var(--cyan); transform: rotate(1deg); }
+    nav a:nth-child(3) { background: var(--pink); }
+
+    nav a:hover {
+      transform: translate(4px, 4px) rotate(0deg);
+      box-shadow: 2px 2px 0 var(--black);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 22px;
+      align-items: stretch;
+      margin-bottom: 34px;
+    }
+
+    .hero-copy, .bench-menu, .card, .file-row, .note {
+      border: 5px solid var(--black);
+      box-shadow: 9px 9px 0 var(--black);
+    }
+
+    .hero-copy {
+      background: #fff8d7;
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-copy:after {
+      content: "OPEN BENCH";
+      position: absolute;
+      right: -34px;
+      bottom: 25px;
+      transform: rotate(-12deg);
+      font-size: 3.1rem;
+      opacity: .09;
+      white-space: nowrap;
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: clamp(2.1rem, 5vw, 4.7rem);
+      line-height: .9;
+      letter-spacing: -2px;
+      text-transform: uppercase;
+    }
+
+    p {
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .bench-menu {
+      background: var(--blue);
+      color: white;
+      padding: 20px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .bench-menu a {
+      background: var(--paper);
+      color: var(--black);
+      border: 4px solid var(--black);
+      padding: 14px;
+      box-shadow: 5px 5px 0 var(--pink);
+      transform: rotate(-1deg);
+    }
+
+    .bench-menu a:nth-child(even) { box-shadow: 5px 5px 0 var(--green); transform: rotate(1deg); }
+    .bench-menu span { display: block; font-family: Arial, Helvetica, sans-serif; font-weight: 900; font-size: .82rem; margin-top: 4px; }
+
+    section { margin: 48px 0; }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 18px;
+      border-bottom: 6px solid var(--black);
+      margin-bottom: 20px;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 4.2rem);
+      text-transform: uppercase;
+      letter-spacing: -2px;
+    }
+
+    .section-head p {
+      max-width: 460px;
+      margin: 0 0 10px;
+      text-align: right;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: #fff8d7;
+      padding: 20px;
+      min-height: 210px;
+      transform: rotate(-.5deg);
+    }
+
+    .card:nth-child(even) { transform: rotate(.8deg); background: #dfffe6; }
+    .card:nth-child(3n) { background: #dff6ff; }
+
+    h4 {
+      margin: 0 0 10px;
+      font-size: 1.45rem;
+      text-transform: uppercase;
+    }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0; }
+    .tag {
+      font-size: .72rem;
+      background: var(--pink);
+      border: 3px solid var(--black);
+      padding: 4px 7px;
+      text-transform: uppercase;
+    }
+    .tag.alt { background: var(--green); }
+    .tag.blue { background: var(--cyan); }
+
+    .link {
+      display: inline-block;
+      background: var(--black);
+      color: white;
+      padding: 10px 12px;
+      margin-top: 6px;
+      text-transform: uppercase;
+      border: 0;
+      font-family: Arial Black, Impact, sans-serif;
+    }
+
+    .file-list { display: grid; gap: 14px; }
+
+    .file-row {
+      background: #fff8d7;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: center;
+      padding: 18px;
+    }
+
+    .file-row strong {
+      display: block;
+      font-size: 1.2rem;
+      text-transform: uppercase;
+    }
+
+    .file-row span {
+      display: block;
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: 900;
+      margin-top: 4px;
+    }
+
+    .notes {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .note {
+      background: #fff2a8;
+      padding: 18px;
+      min-height: 165px;
+      transform: rotate(-2deg);
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: 900;
+    }
+
+    .note:nth-child(2) { background: #9ff0ff; transform: rotate(2deg); }
+    .note:nth-child(3) { background: #ffa7ce; transform: rotate(-1deg); }
+    .note:nth-child(4) { background: #b3f2a8; transform: rotate(1.5deg); }
+
+    .note strong {
+      display: block;
+      font-family: Arial Black, Impact, sans-serif;
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    footer {
+      margin: 60px 0 24px;
+      padding: 20px;
+      background: var(--black);
+      color: var(--yellow);
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 900px) {
+      header, .hero { grid-template-columns: 1fr; }
+      nav, .grid, .notes { grid-template-columns: 1fr; }
+      .logo { width: 120px; height: 120px; }
+      .section-head { display: block; }
+      .section-head p { text-align: left; }
+      .file-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <img class="logo" src="assets/logo.jpg" alt="Wil Built It logo" />
+      <div class="title-block">
+        <h1>Wil Built It</h1>
+        <div class="subtitle">A digital garage for small tools, controls notes, random builds, prototypes, downloads, and stuff worth keeping.</div>
+      </div>
+    </header>
+
+    <nav>
+      <a href="#showcase">Showcase</a>
+      <a href="#toolbox">Toolbox</a>
+      <a href="#parts">Parts Bin</a>
+      <a href="#blueprints">Blueprints</a>
+      <a href="#scrap">Scrap Pile</a>
+    </nav>
+
+    <main>
+      <div class="hero">
+        <div class="hero-copy">
+          <h2>Not polished. Not corporate. Just built.</h2>
+          <p>This is the workbench: finished tools, half-broken prototypes, PLC notes, HMI graphics, game files, scripts, EXEs, Photoshop files, and whatever else comes out of the garage.</p>
+          <a class="link" href="#parts">Dig through the parts bin</a>
+        </div>
+
+        <div class="bench-menu">
+          <a href="#toolbox">Toolbox<span>Mini apps, utilities, scripts, EXE experiments.</span></a>
+          <a href="#parts">Parts Bin<span>Google Drive-backed downloads and project files.</span></a>
+          <a href="#blueprints">Blueprint Wall<span>Notes, build logs, plans, diagrams.</span></a>
+          <a href="#scrap">Scrap Pile<span>Unfinished stuff that might become something.</span></a>
+        </div>
+      </div>
+
+      <section id="showcase">
+        <div class="section-head">
+          <h3>Showcase Shelf</h3>
+          <p>The stuff I would show someone first.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <h4>PLC Tag Viewer</h4>
+            <div class="tags"><span class="tag">Controls</span><span class="tag alt">Software</span></div>
+            <p>A simple tool concept: connect to a PLC, browse tags, and watch live values without feeling like you opened a spaceship panel.</p>
+            <a class="link" href="#">Project</a>
+          </article>
+          <article class="card">
+            <h4>HMI Graphics Pack</h4>
+            <div class="tags"><span class="tag blue">HMI</span><span class="tag">Design</span></div>
+            <p>Buttons, lights, status indicators, alarm pieces, and machine graphics that don’t look like they were trapped in 2006.</p>
+            <a class="link" href="#">View</a>
+          </article>
+          <article class="card">
+            <h4>Factory Prototype</h4>
+            <div class="tags"><span class="tag alt">Game Dev</span><span class="tag blue">Prototype</span></div>
+            <p>Small factory/gameplay experiments with satisfying automation, machines, flow, and shop-floor chaos.</p>
+            <a class="link" href="#">Notes</a>
+          </article>
+        </div>
+      </section>
+
+      <section id="toolbox">
+        <div class="section-head">
+          <h3>Toolbox</h3>
+          <p>Small things that do one job.</p>
+        </div>
+        <div class="grid">
+          <article class="card"><h4>FaultScout</h4><p>Searchable fault/cause/resolution notes for drives, PLCs, and weird devices.</p><a class="link" href="#">Soon</a></article>
+          <article class="card"><h4>ScoutP</h4><p>A cleaner BootP/IP helper idea for quick shop-floor network setup.</p><a class="link" href="#">Soon</a></article>
+          <article class="card"><h4>Photo Renamer</h4><p>Batch rename job photos, site pictures, machine pictures, and documentation shots.</p><a class="link" href="#">Soon</a></article>
+        </div>
+      </section>
+
+      <section id="parts">
+        <div class="section-head">
+          <h3>Parts Bin</h3>
+          <p>Public downloads. Actual files live in Google Drive.</p>
+        </div>
+        <div class="file-list">
+          <div class="file-row"><div><strong>Example PLC Notes.txt</strong><span>TXT · public · replace link with Google Drive URL</span></div><a class="link" href="#">Open</a></div>
+          <div class="file-row"><div><strong>Example HMI Button Pack.zip</strong><span>ZIP · public · graphics/assets/download example</span></div><a class="link" href="#">Download</a></div>
+          <div class="file-row"><div><strong>Example Python Script.py</strong><span>PY · public · script/tool example</span></div><a class="link" href="#">View</a></div>
+        </div>
+      </section>
+
+      <section id="blueprints">
+        <div class="section-head">
+          <h3>Blueprint Wall</h3>
+          <p>Loose notes, ideas, and build logs.</p>
+        </div>
+        <div class="notes">
+          <div class="note"><strong>Build Log</strong>Start static. Make it feel right. Add Drive database later.</div>
+          <div class="note"><strong>Rule</strong>Small useful things beat huge unfinished things.</div>
+          <div class="note"><strong>Idea</strong>Industrial tools should feel like they were built by someone who actually used them.</div>
+          <div class="note"><strong>Next</strong>Make real project pages for the good stuff.</div>
+        </div>
+      </section>
+
+      <section id="scrap">
+        <div class="section-head">
+          <h3>Scrap Pile</h3>
+          <p>Half-built ideas still get a shelf.</p>
+        </div>
+        <div class="grid">
+          <article class="card"><h4>PLC Sandbox</h4><p>Browser-based ladder/timer/counter playground for beginners.</p></article>
+          <article class="card"><h4>NASCAR Essay</h4><p>Burnouts, emotion, fines, celebration culture, and weird racing identity.</p></article>
+          <article class="card"><h4>Drive File Manager</h4><p>Google Drive + Sheet-backed admin system for uploads and visibility.</p></article>
+        </div>
+      </section>
+    </main>
+
+    <footer>© <span id="year"></span> Wil Built It · digital garage/workbench</footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
